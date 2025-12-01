@@ -39,7 +39,10 @@ int main()
      printf("Player 1 uses : X\n");
      printf("Player 2 uses : O\n");
     for(i=0;i<25;i++)
-    { for(j=1;j<3;j++)
+    { if(i%2==1)
+      j=2;
+     else if(i%2==0)
+       j=1;
       { printf("PLAYER %d:\n",j);
      printf("enter the row & column : \n");
      scanf("%d %d",&r,&c);
@@ -61,16 +64,10 @@ int main()
         break;}}}
         if(repeat==1)
         {
-          j--;
+          i--;
           continue;}
-        if(j==1)
-        {sto[i][0]=r;
+        sto[i][0]=r;
         sto[i][1]=c;
-      i++;}
-       if(j==2)
-       {sto[i][0]=r;
-        sto[i][1]=c;
-      i++;}
      if(j==1)
      {if(r==2)
       {if(c==1)
@@ -141,11 +138,9 @@ int main()
     exit(0);}
     else
      space=0;
-
-     if(j==2)
-     {j=j-2;}
     sleep(1);
     system("cls");}
     }
+
 
 return 0;}
